@@ -46,3 +46,35 @@ F:\מסלול יד\API\API\WebAPI\Repositories\obj\Debug\net10.0\Repositories.dl
 F:\מסלול יד\API\API\WebAPI\Repositories\obj\Debug\net10.0\refint\Repositories.dll
 F:\מסלול יד\API\API\WebAPI\Repositories\obj\Debug\net10.0\Repositories.pdb
 F:\מסלול יד\API\API\WebAPI\Repositories\obj\Debug\net10.0\ref\Repositories.dll
+C:\Users\user1\Desktop\WebAPI\Repositories\bin\Debug\net10.0\Repositories.deps.json
+C:\Users\user1\Desktop\WebAPI\Repositories\bin\Debug\net10.0\Repositories.dll
+C:\Users\user1\Desktop\WebAPI\Repositories\bin\Debug\net10.0\Repositories.pdb
+C:\Users\user1\Desktop\WebAPI\Repositories\bin\Debug\net10.0\Entities.dll
+C:\Users\user1\Desktop\WebAPI\Repositories\bin\Debug\net10.0\Entities.pdb
+C:\Users\user1\Desktop\WebAPI\Repositories\obj\Debug\net10.0\Repositories.csproj.AssemblyReference.cache
+C:\Users\user1\Desktop\WebAPI\Repositories\obj\Debug\net10.0\Repositories.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\user1\Desktop\WebAPI\Repositories\obj\Debug\net10.0\Repositories.AssemblyInfoInputs.cache
+C:\Users\user1\Desktop\WebAPI\Repositories\obj\Debug\net10.0\Repositories.AssemblyInfo.cs
+C:\Users\user1\Desktop\WebAPI\Repositories\obj\Debug\net10.0\Repositories.csproj.CoreCompileInputs.cache
+C:\Users\user1\Desktop\WebAPI\Repositories\obj\Debug\net10.0\Repositories.sourcelink.json
+C:\Users\user1\Desktop\WebAPI\Repositories\obj\Debug\net10.0\Reposito.787EC4B2.Up2Date
+C:\Users\user1\Desktop\WebAPI\Repositories\obj\Debug\net10.0\Repositories.dll
+C:\Users\user1\Desktop\WebAPI\Repositories\obj\Debug\net10.0\refint\Repositories.dll
+C:\Users\user1\Desktop\WebAPI\Repositories\obj\Debug\net10.0\Repositories.pdb
+C:\Users\user1\Desktop\WebAPI\Repositories\obj\Debug\net10.0\ref\Repositories.dll
+C:\Users\user1\Desktop\API\WebAPI\Repositories\bin\Debug\net10.0\Repositories.deps.json
+C:\Users\user1\Desktop\API\WebAPI\Repositories\bin\Debug\net10.0\Repositories.dll
+C:\Users\user1\Desktop\API\WebAPI\Repositories\bin\Debug\net10.0\Repositories.pdb
+C:\Users\user1\Desktop\API\WebAPI\Repositories\bin\Debug\net10.0\Entities.dll
+C:\Users\user1\Desktop\API\WebAPI\Repositories\bin\Debug\net10.0\Entities.pdb
+C:\Users\user1\Desktop\API\WebAPI\Repositories\obj\Debug\net10.0\Repositories.csproj.AssemblyReference.cache
+C:\Users\user1\Desktop\API\WebAPI\Repositories\obj\Debug\net10.0\Repositories.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\user1\Desktop\API\WebAPI\Repositories\obj\Debug\net10.0\Repositories.AssemblyInfoInputs.cache
+C:\Users\user1\Desktop\API\WebAPI\Repositories\obj\Debug\net10.0\Repositories.AssemblyInfo.cs
+C:\Users\user1\Desktop\API\WebAPI\Repositories\obj\Debug\net10.0\Repositories.csproj.CoreCompileInputs.cache
+C:\Users\user1\Desktop\API\WebAPI\Repositories\obj\Debug\net10.0\Repositories.sourcelink.json
+C:\Users\user1\Desktop\API\WebAPI\Repositories\obj\Debug\net10.0\Reposito.787EC4B2.Up2Date
+C:\Users\user1\Desktop\API\WebAPI\Repositories\obj\Debug\net10.0\Repositories.dll
+C:\Users\user1\Desktop\API\WebAPI\Repositories\obj\Debug\net10.0\refint\Repositories.dll
+C:\Users\user1\Desktop\API\WebAPI\Repositories\obj\Debug\net10.0\Repositories.pdb
+C:\Users\user1\Desktop\API\WebAPI\Repositories\obj\Debug\net10.0\ref\Repositories.dll

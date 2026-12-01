@@ -1,12 +1,12 @@
-﻿using WebAPI;
+﻿using Entities;
 
 namespace Service
 {
     public interface IUsersService
     {
-        Task<Userreg> GetAsync(int id);
-        Task<Userreg> PostAsync(Userreg user);
-        Task<Userreg> PostLoginAsync(Userlog user);
-        Task PutAsync(int id, Userreg user_1);
+        Task<User?> GetByIdAsync(int id);
+        Task<User> PostAsync(User user);
+        Task<User?> PostLoginAsync(Userlog user);
+        Task PutAsync(int id, User user);
     }
 }

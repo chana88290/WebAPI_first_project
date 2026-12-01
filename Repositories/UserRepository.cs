@@ -1,72 +1,39 @@
 ﻿using System.Text.Json;
-using WebAPI;
+using Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace Repositories
 {
     public class UserRepository : IUserRepository
     {
-        string filePath = "../Repositories/Users.txt";
+        StoreDBContext _dbContext;
 
-        public async Task<Userreg> GetAsync(int id)
+        public UserRepository(StoreDBContext dbContext)
         {
-            using (StreamReader reader = System.IO.File.OpenText(filePath))
-            {
-                string? currentUserInFile;
-                while ((currentUserInFile = await reader.ReadLineAsync()) != null)
-                {
-                    Userreg user = JsonSerializer.Deserialize<Userreg>(currentUserInFile);
-                    if (user != null && user.id == id)
-                        return user;
-                }
-            }
-            return null;
+            _dbContext = dbContext;
         }
 
-        public async Task<Userreg> PostAsync(Userreg user)
+        public async Task<User?> GetByIdAsync(int id)
         {
-            int numberOfUsers = await System.IO.File.ReadLinesAsync(filePath).CountAsync();
-            user.id = numberOfUsers + 1;
-            string userJson = JsonSerializer.Serialize(user);
-            await System.IO.File.AppendAllTextAsync(filePath, userJson + Environment.NewLine);
+            return await _dbContext.Users.FindAsync(id);
+        }
+
+        public async Task<User> PostAsync(User user)
+        {
+            await _dbContext.Users.AddAsync(user);
+            await _dbContext.SaveChangesAsync();
             return user;
         }
 
-        public async Task<Userreg> PostLoginAsync(Userlog user)
+        public async Task<User?> PostLoginAsync(Userlog user)
         {
-            using (StreamReader reader = System.IO.File.OpenText(filePath))
-            {
-                string? currentUserInFile;
-                while ((currentUserInFile = await reader.ReadLineAsync()) != null)
-                {
-                    Userreg user_2 = JsonSerializer.Deserialize<Userreg>(currentUserInFile);
-                    if (user.l_email == user_2.email && user.l_password == user_2.password)
-                        return user_2;
-                }
-                return null;
-            }
+            return await _dbContext.Users.FirstOrDefaultAsync(u => u.Email == user.l_email && u.Password == user.l_password);
         }
 
-        public async Task PutAsync(int id, Userreg user_1)
+        public async Task PutAsync(int id, User user)
         {
-            string textToReplace = string.Empty;
-            using (StreamReader reader = System.IO.File.OpenText(filePath))
-            {
-                string currentUserInFile;
-                while ((currentUserInFile = await reader.ReadLineAsync()) != null)
-                {
-                    Userreg user =
-                    JsonSerializer.Deserialize<Userreg>(currentUserInFile);
-                    if (user.id == id)
-                        textToReplace = currentUserInFile;
-                }
-            }
-            if (textToReplace != string.Empty)
-            {
-                string text = await System.IO.File.ReadAllTextAsync(filePath);
-                text = text.Replace(textToReplace,
-                JsonSerializer.Serialize(user_1));
-                System.IO.File.WriteAllText(filePath, text);
-            }
+            _dbContext.Users.Update(user);
+            await _dbContext.SaveChangesAsync();
         }
     }
 }

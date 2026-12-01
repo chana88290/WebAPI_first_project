@@ -1,6 +1,7 @@
 ﻿using Repositories;
 using System.Text.Json;
-using WebAPI;
+using Entities;
+using Zxcvbn;
 
 namespace Service
 {
@@ -13,24 +14,26 @@ namespace Service
             _userRepository = repository;
         }
 
-        public async Task<Userreg> GetAsync(int id)
+        public async Task<User?> GetByIdAsync(int id)
         {
-            return await _userRepository.GetAsync(id);
+            return await _userRepository.GetByIdAsync(id);
         }
 
-        public async Task<Userreg> PostAsync(Userreg user)
+        public async Task<User> PostAsync(User user)
         {
+            if (Core.EvaluatePassword(user.Password).Score < 3)
+                return null;
             return await _userRepository.PostAsync(user);
         }
 
-        public async Task<Userreg> PostLoginAsync(Userlog user)
+        public async Task<User?> PostLoginAsync(Userlog user)
         {
             return await _userRepository.PostLoginAsync(user);
         }
 
-        public async Task PutAsync(int id, Userreg user_1)
+        public async Task PutAsync(int id, User user)
         {
-            await _userRepository.PutAsync(id, user_1);
+            await _userRepository.PutAsync(id, user);
         }
     }
 }

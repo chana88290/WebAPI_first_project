@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\user1\\Desktop\\WebAPI\\Service\\Service.csproj": {}
+    "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Service\\Service.csproj": {}
   },
   "projects": {
-    "C:\\Users\\user1\\Desktop\\WebAPI\\Entities\\Entities.csproj": {
+    "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Entities\\Entities.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\user1\\Desktop\\WebAPI\\Entities\\Entities.csproj",
+        "projectUniqueName": "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Entities\\Entities.csproj",
         "projectName": "Entities",
-        "projectPath": "C:\\Users\\user1\\Desktop\\WebAPI\\Entities\\Entities.csproj",
+        "projectPath": "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Entities\\Entities.csproj",
         "packagesPath": "C:\\Users\\user1\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\user1\\Desktop\\WebAPI\\Entities\\obj\\",
+        "outputPath": "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Entities\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -345,14 +345,14 @@
         }
       }
     },
-    "C:\\Users\\user1\\Desktop\\WebAPI\\Repositories\\Repositories.csproj": {
+    "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Repositories\\Repositories.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\user1\\Desktop\\WebAPI\\Repositories\\Repositories.csproj",
+        "projectUniqueName": "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Repositories\\Repositories.csproj",
         "projectName": "Repositories",
-        "projectPath": "C:\\Users\\user1\\Desktop\\WebAPI\\Repositories\\Repositories.csproj",
+        "projectPath": "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Repositories\\Repositories.csproj",
         "packagesPath": "C:\\Users\\user1\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\user1\\Desktop\\WebAPI\\Repositories\\obj\\",
+        "outputPath": "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Repositories\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -374,8 +374,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\user1\\Desktop\\WebAPI\\Entities\\Entities.csproj": {
-                "projectPath": "C:\\Users\\user1\\Desktop\\WebAPI\\Entities\\Entities.csproj"
+              "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Entities\\Entities.csproj": {
+                "projectPath": "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Entities\\Entities.csproj"
               }
             }
           }
@@ -396,6 +396,12 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[10.0.15, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -690,14 +696,14 @@
         }
       }
     },
-    "C:\\Users\\user1\\Desktop\\WebAPI\\Service\\Service.csproj": {
+    "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Service\\Service.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\user1\\Desktop\\WebAPI\\Service\\Service.csproj",
+        "projectUniqueName": "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Service\\Service.csproj",
         "projectName": "Service",
-        "projectPath": "C:\\Users\\user1\\Desktop\\WebAPI\\Service\\Service.csproj",
+        "projectPath": "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Service\\Service.csproj",
         "packagesPath": "C:\\Users\\user1\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\user1\\Desktop\\WebAPI\\Service\\obj\\",
+        "outputPath": "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Service\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -719,11 +725,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\user1\\Desktop\\WebAPI\\Entities\\Entities.csproj": {
-                "projectPath": "C:\\Users\\user1\\Desktop\\WebAPI\\Entities\\Entities.csproj"
+              "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Entities\\Entities.csproj": {
+                "projectPath": "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Entities\\Entities.csproj"
               },
-              "C:\\Users\\user1\\Desktop\\WebAPI\\Repositories\\Repositories.csproj": {
-                "projectPath": "C:\\Users\\user1\\Desktop\\WebAPI\\Repositories\\Repositories.csproj"
+              "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Repositories\\Repositories.csproj": {
+                "projectPath": "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Repositories\\Repositories.csproj"
               }
             }
           }

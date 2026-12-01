@@ -1,8 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 using Service;
-
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+using Entities;
 
 namespace WebAPI.Controllers
 {
@@ -19,18 +18,11 @@ namespace WebAPI.Controllers
             _strongPassword = strongPassword;
         }
 
-        // GET: api/<UsersController>
-        [HttpGet]
-        public IEnumerable<string> Get()
-        {
-            return new string[] { "value1", "value2" };
-        }
-
         // GET api/<UsersController>/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Userreg>> Get(int id)
+        public async Task<ActionResult<User?>> Get(int id)
         {
-            Userreg user = await _usersService.GetAsync(id);
+            User? user = await _usersService.GetByIdAsync(id);
             if(user != null)
                 return Ok(user);
             return NotFound();
@@ -38,18 +30,16 @@ namespace WebAPI.Controllers
 
         // POST api/<UsersController>
         [HttpPost]
-        public async Task<ActionResult<Userreg>> Post([FromBody] Userreg user)
+        public async Task<ActionResult<User?>> Post([FromBody] User user)
         {
-            if (_strongPassword.GetStrongPassword(user.password) < 3)
-            {
-                return BadRequest("Password too weak");
-            }
-            user = await _usersService.PostAsync(user);
-            return CreatedAtAction(nameof(Get), new { id = user.id }, user);
+            User newuser = await _usersService.PostAsync(user);
+            if (newuser == null)
+                return BadRequest("Password is not strong enough");
+            return CreatedAtAction(nameof(Get), new { id = newuser.Id }, newuser);
         }
 
         [HttpPost("login")]
-        public async Task<ActionResult<Userreg>> Post([FromBody] Userlog user)
+        public async Task<ActionResult<User?>> Post([FromBody] Userlog user)
         {
             var user_1 =await _usersService.PostLoginAsync(user);
             if (user == null)
@@ -60,20 +50,14 @@ namespace WebAPI.Controllers
 
         // PUT api/<UsersController>/5
         [HttpPut("{id}")]
-        public async Task<ActionResult<Userreg>> Put(int id, [FromBody] Userreg user_1)
+        public async Task<ActionResult<User?>> Put(int id, [FromBody] User user)
         {
-            if (_strongPassword.GetStrongPassword(user_1.password) < 3)
+            if (_strongPassword.GetStrongPassword(user.Password) < 3)
             {
                 return BadRequest("Password too weak");
             }
-            await _usersService.PutAsync(id, user_1);
+            await _usersService.PutAsync(id, user);
             return Ok();
-        }
-
-        // DELETE api/<UsersController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
         }
     }
 }
