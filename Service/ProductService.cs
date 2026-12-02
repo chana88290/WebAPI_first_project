@@ -9,6 +9,7 @@ namespace Service
     public class ProductService : IProductService
     {
         private readonly IProductRepository _productRepository;
+        //Who gives the service an IProductRepository? The assignment asks to register it in Program.cs (AddScoped)
         public ProductService(IProductRepository productRepository)
         {
             _productRepository = productRepository;

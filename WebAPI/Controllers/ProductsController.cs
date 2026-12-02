@@ -11,6 +11,7 @@ namespace WebAPI.Controllers
     public class ProductsController : ControllerBase
     {
         IProductService _productService;
+        //Who gives the controller an IProductService? The assignment asks to register it in Program.cs (AddScoped)
         public ProductsController(IProductService productService)
         {
             _productService = productService;

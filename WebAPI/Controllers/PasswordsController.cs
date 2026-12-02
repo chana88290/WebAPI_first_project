@@ -12,6 +12,7 @@ namespace WebAPI.Controllers
     {
         private readonly IStrongPassword _strongPassword;
 
+        //Where is the action that calls the password service and returns the score? The client calls POST /api/Passwords, and this controller has no action yet
         public PasswordsController(IStrongPassword strongPassword)
         {
             _strongPassword = strongPassword;
