@@ -229,3 +229,12 @@ C:\Users\user1\Desktop\API\WebAPI\WebAPI\bin\Debug\net10.0\Swashbuckle.AspNetCor
 C:\Users\user1\Desktop\API\WebAPI\WebAPI\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\user1\Desktop\API\WebAPI\WebAPI\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 C:\Users\user1\Desktop\API\WebAPI\WebAPI\obj\Debug\net10.0\WebAPI.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\user1\Desktop\API\WebAPI\WebAPI\bin\Debug\net10.0\nlog.config
+C:\Users\user1\Desktop\API\WebAPI\WebAPI\bin\Debug\net10.0\BouncyCastle.Cryptography.dll
+C:\Users\user1\Desktop\API\WebAPI\WebAPI\bin\Debug\net10.0\MailKit.dll
+C:\Users\user1\Desktop\API\WebAPI\WebAPI\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
+C:\Users\user1\Desktop\API\WebAPI\WebAPI\bin\Debug\net10.0\MimeKit.dll
+C:\Users\user1\Desktop\API\WebAPI\WebAPI\bin\Debug\net10.0\NLog.dll
+C:\Users\user1\Desktop\API\WebAPI\WebAPI\bin\Debug\net10.0\NLog.Extensions.Logging.dll
+C:\Users\user1\Desktop\API\WebAPI\WebAPI\bin\Debug\net10.0\NLog.MailKit.dll
+C:\Users\user1\Desktop\API\WebAPI\WebAPI\bin\Debug\net10.0\NLog.Web.AspNetCore.dll

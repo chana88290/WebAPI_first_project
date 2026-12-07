@@ -16,5 +16,12 @@ namespace WebAPI.Controllers
         {
             _strongPassword = strongPassword;
         }
+
+        // POST api/<PasswordsController>
+        [HttpPost]
+        public IActionResult Post([FromBody] string password)
+        {
+            return Ok(_strongPassword.GetStrongPassword(password));
+        }
     }
 }

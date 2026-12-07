@@ -2,6 +2,7 @@
 using System.Text.Json;
 using Service;
 using Entities;
+using Microsoft.Extensions.Configuration;
 
 namespace WebAPI.Controllers
 {
@@ -11,11 +12,13 @@ namespace WebAPI.Controllers
     {
         private readonly IUsersService _usersService;
         private readonly IStrongPassword _strongPassword;
+        private readonly IConfiguration _configuration;
 
-        public UsersController(IUsersService usersService, IStrongPassword strongPassword)
+        public UsersController(IUsersService usersService, IStrongPassword strongPassword, IConfiguration configuration)
         {
             _usersService = usersService;
             _strongPassword = strongPassword;
+            _configuration = configuration;
         }
 
         // GET api/<UsersController>/5
@@ -23,7 +26,7 @@ namespace WebAPI.Controllers
         public async Task<ActionResult<User?>> Get(int id)
         {
             User? user = await _usersService.GetByIdAsync(id);
-            if(user != null)
+            if (user != null)
                 return Ok(user);
             return NotFound();
         }
@@ -52,9 +55,10 @@ namespace WebAPI.Controllers
         [HttpPut("{id}")]
         public async Task<ActionResult<User?>> Put(int id, [FromBody] User user)
         {
-            if (_strongPassword.GetStrongPassword(user.Password) < 3)
+            int score = _configuration.GetValue<int>("StrongPasswordScore:User");
+            if (_strongPassword.GetStrongPassword(user.Password) < score)
             {
-                return BadRequest("Password too weak");
+                return BadRequest("Password is not strong enough");
             }
             await _usersService.PutAsync(id, user);
             return Ok();
