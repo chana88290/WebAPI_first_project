@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "+Xg16blNL0E=",
+  "dgSpecHash": "n5eKdcrrQs4=",
   "success": true,
   "projectFilePath": "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Service\\Service.csproj",
   "expectedPackageFiles": [
@@ -16,13 +16,13 @@
     "C:\\Users\\user1\\.nuget\\packages\\microsoft.entityframeworkcore.sqlserver\\10.0.15\\microsoft.entityframeworkcore.sqlserver.10.0.15.nupkg.sha512",
     "C:\\Users\\user1\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\10.0.15\\microsoft.extensions.caching.abstractions.10.0.15.nupkg.sha512",
     "C:\\Users\\user1\\.nuget\\packages\\microsoft.extensions.caching.memory\\10.0.15\\microsoft.extensions.caching.memory.10.0.15.nupkg.sha512",
-    "C:\\Users\\user1\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\10.0.15\\microsoft.extensions.configuration.abstractions.10.0.15.nupkg.sha512",
+    "C:\\Users\\user1\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\11.0.0\\microsoft.extensions.configuration.abstractions.11.0.0.nupkg.sha512",
     "C:\\Users\\user1\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\10.0.15\\microsoft.extensions.dependencyinjection.10.0.15.nupkg.sha512",
     "C:\\Users\\user1\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.15\\microsoft.extensions.dependencyinjection.abstractions.10.0.15.nupkg.sha512",
     "C:\\Users\\user1\\.nuget\\packages\\microsoft.extensions.logging\\10.0.15\\microsoft.extensions.logging.10.0.15.nupkg.sha512",
     "C:\\Users\\user1\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.15\\microsoft.extensions.logging.abstractions.10.0.15.nupkg.sha512",
     "C:\\Users\\user1\\.nuget\\packages\\microsoft.extensions.options\\10.0.15\\microsoft.extensions.options.10.0.15.nupkg.sha512",
-    "C:\\Users\\user1\\.nuget\\packages\\microsoft.extensions.primitives\\10.0.15\\microsoft.extensions.primitives.10.0.15.nupkg.sha512",
+    "C:\\Users\\user1\\.nuget\\packages\\microsoft.extensions.primitives\\11.0.0\\microsoft.extensions.primitives.11.0.0.nupkg.sha512",
     "C:\\Users\\user1\\.nuget\\packages\\microsoft.identity.client\\4.84.2\\microsoft.identity.client.4.84.2.nupkg.sha512",
     "C:\\Users\\user1\\.nuget\\packages\\microsoft.identity.client.broker\\4.84.2\\microsoft.identity.client.broker.4.84.2.nupkg.sha512",
     "C:\\Users\\user1\\.nuget\\packages\\microsoft.identity.client.extensions.msal\\4.78.0\\microsoft.identity.client.extensions.msal.4.78.0.nupkg.sha512",
@@ -43,15 +43,5 @@
     "C:\\Users\\user1\\.nuget\\packages\\system.security.cryptography.protecteddata\\9.0.11\\system.security.cryptography.protecteddata.9.0.11.nupkg.sha512",
     "C:\\Users\\user1\\.nuget\\packages\\zxcvbn-core\\7.0.92\\zxcvbn-core.7.0.92.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1900",
-      "level": "Warning",
-      "message": "Error occurred while getting package vulnerability data: Unable to load the service index for source https://api.nuget.org/v3/index.json.",
-      "projectPath": "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Service\\Service.csproj",
-      "warningLevel": 1,
-      "filePath": "C:\\Users\\user1\\Desktop\\API\\WebAPI\\Service\\Service.csproj",
-      "targetGraphs": []
-    }
-  ]
+  "logs": []
 }

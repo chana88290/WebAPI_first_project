@@ -27,7 +27,8 @@ namespace Service
 
         public async Task<User> PostAsync(User user)
         {
-            if (Core.EvaluatePassword(user.Password).Score < 3)
+            int score = int.Parse(_configuration["StrongPasswordScore:User"]);
+            if (Core.EvaluatePassword(user.Password).Score < score)
                 return null;
             _logger.LogInformation($"New user registered. UserId: {user.Id}");
             return await _userRepository.PostAsync(user);
