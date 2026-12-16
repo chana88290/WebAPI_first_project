@@ -1,8 +1,0 @@
-C:\Users\user1\Desktop\API\WebAPI\WebAPI\wwwroot\update.html
-C:\Users\user1\Desktop\API\WebAPI\WebAPI\wwwroot\home.html
-C:\Users\user1\Desktop\API\WebAPI\WebAPI\wwwroot\update.js
-C:\Users\user1\Desktop\API\WebAPI\WebAPI\wwwroot\home.js
-wwwroot\home.html
-wwwroot\home.js
-wwwroot\update.html
-wwwroot\update.js
