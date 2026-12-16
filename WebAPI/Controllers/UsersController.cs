@@ -49,13 +49,13 @@ namespace WebAPI.Controllers
         }
 
         [HttpPost("login")]
-        public async Task<ActionResult<UserLoginDTO?>> Post([FromBody] UserLoginDTO userloginDTO)
+        public async Task<ActionResult<UserResponseDTO?>> Post([FromBody] UserLoginDTO userloginDTO)
         {
             Userlog user = _mapper.Map<Userlog>(userloginDTO);
             User? newuser = await _usersService.PostLoginAsync(user);
-            if (user == null)
+            if (newuser == null)
                 return NotFound();
-            UserLoginDTO newuserDTO = _mapper.Map<UserLoginDTO>(newuser);
+            UserResponseDTO newuserDTO = _mapper.Map<UserResponseDTO>(newuser);
             return Ok(newuserDTO);
         }
 
