@@ -61,6 +61,7 @@ namespace WebAPI.Controllers
 
 
         // PUT api/<UsersController>/5
+        //The assignment asks controller actions to use DTOs (for example UserDto), not the entity User
         [HttpPut("{id}")]
         public async Task<ActionResult<User?>> Put(int id, [FromBody] UserRequestDTO userDTO)
         {

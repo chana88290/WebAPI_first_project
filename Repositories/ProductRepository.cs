@@ -28,6 +28,7 @@ namespace Repositories
         }
         public async Task<Product?> GetByIdAsync(int id)
         {
+            //The assignment asks all functions to use async/await: use await with the async version of this database call (FirstOrDefaultAsync)
             Product product = _dbContext.Products.Include(product => product.Category).Where(p => p.Id == id).FirstOrDefault();
             return product;
         }
