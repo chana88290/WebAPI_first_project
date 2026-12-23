@@ -9,6 +9,7 @@ namespace Service
     {
         public int GetStrongPassword(string password)
         {
+            //In C#, local variables are written in camelCase: result.
             var Result = Zxcvbn.Core.EvaluatePassword(password);
             return Result.Score;
         }
