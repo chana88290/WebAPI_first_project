@@ -12,7 +12,7 @@ An ASP.NET Core Web API on .NET 10 for an online store (users, products, categor
 - Run: `dotnet run --project WebAPI` (launch profiles are in `WebAPI/Properties/launchSettings.json`)
 - Swagger UI (Development only): `/swagger`; OpenAPI document at `/openapi/v1.json`
 - Manual requests: `WebAPI/WebAPI.http`
-- There is no test project yet.
+- Tests: see [Tests](#tests) below.
 
 ## Architecture & layers
 
@@ -36,6 +36,43 @@ Dependency chain: `WebAPI` → `Service` → `Repositories` → `Entities`. `Web
 ### Adding a feature
 
 Entity → Repository (+ interface) → Service (+ interface) → DTO → map in `AutoMapping.cs` → register in `Program.cs` → Controller.
+
+## Tests
+
+`TestProject` (xUnit + Moq + Moq.EntityFrameworkCore) references every project.
+
+### Running
+
+- All tests: `dotnet test WebAPI.slnx`
+- Unit tests only (no database needed): `dotnet test --filter "FullyQualifiedName~UnitTesting"`
+- Integration tests only: `dotnet test --filter "FullyQualifiedName~IntegrationTests"`
+- One class: `dotnet test --filter "FullyQualifiedName~UserRepositoryUnitTesting"`
+
+Integration tests need the SQL Server named in `TestProject/appsettings.test.json` (`ConnectionStrings:TestDb`).
+
+### Layout
+
+- `UnitTests/Repositories`, `UnitTests/Services`, `UnitTests/Controllers`: one `XxxUnitTesting` class per class under test.
+- `IntegrationTests/Repositories`: one `XxxIntegrationTests` class per repository. Integration tests for another project get their own folder next to it.
+- `IntegrationTests/DatabaseFixture.cs`: shared test-database setup.
+
+### Unit tests
+
+- Each layer mocks only the layer below it: repositories mock `StoreDBContext` (`new Mock<StoreDBContext>(new DbContextOptions<StoreDBContext>())`, tables via `ReturnsDbSet`, `FindAsync` on a mocked `DbSet`); services mock `IXxxRepository`, `IStrongPassword`, `IConfiguration`, `ILogger<T>`; controllers mock `IXxxService` and `IMapper`.
+- Build the mocks and the class under test in the test-class constructor (xUnit creates a new instance per test).
+
+### Integration tests
+
+- Each test class uses `IClassFixture<DatabaseFixture>`. The fixture creates its own `test_db_<guid>` database with `EnsureCreated` and deletes it in `Dispose`, so classes run in parallel. Tests never touch `StoreDB`.
+- All tests in a class share one context and database: call `ChangeTracker.Clear()` in the constructor, seed through the context (not the method under test), and use unique data (Guid-based emails and category names).
+- Call `ChangeTracker.Clear()` before reading back, so the read goes to SQL Server.
+- String columns are `nchar`, so values come back padded with spaces: compare with `.Trim()`.
+
+### Conventions
+
+- Test names: `Method_Scenario_Expected`, with `// Arrange`, `// Act`, `// Assert` comments.
+- Every method gets at least one happy and one unhappy test; use `[Theory]` + `[InlineData]` for the same test with different data.
+- When production code changes, update the affected tests and run `dotnet test WebAPI.slnx`.
 
 ## REST API conventions
 

@@ -9,6 +9,11 @@ namespace Service
     {
         public int GetStrongPassword(string password)
         {
+            if(password == "" || password == null)
+            {
+                return 0;
+            }
+
             var Result = Zxcvbn.Core.EvaluatePassword(password);
             return Result.Score;
         }

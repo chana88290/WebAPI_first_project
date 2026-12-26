@@ -13,8 +13,6 @@ const showupdate = () => {
     firstName.value = user.firstName
     lastName = document.querySelector(`.lastname input`)
     lastName.value = user.lastName
-    password = document.querySelector(`.password input`)
-    password.value = user.password
 }
 
 const update = async () => {

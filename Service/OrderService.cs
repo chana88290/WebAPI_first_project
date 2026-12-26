@@ -22,8 +22,9 @@ namespace Service
         }
         public async Task<Order> PostAsync(Order order)
         {
-            _logger.LogInformation($"User placed an order. UserId: {order.User.Id}, OrderId: {order.Id}");
-            return await _orderRepository.PostAsync(order);
+            Order newOrder = await _orderRepository.PostAsync(order);
+            _logger.LogInformation("User {UserId} placed order {OrderId}", newOrder.UserId, newOrder.Id);
+            return newOrder;
         }
     }
 }

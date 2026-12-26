@@ -13,15 +13,11 @@ namespace WebAPI.Controllers
     public class UsersController : ControllerBase
     {
         private readonly IUsersService _usersService;
-        private readonly IStrongPassword _strongPassword;
-        private readonly IConfiguration _configuration;
         private readonly IMapper _mapper;
 
-        public UsersController(IUsersService usersService, IStrongPassword strongPassword, IConfiguration configuration, IMapper mapper)
+        public UsersController(IUsersService usersService, IMapper mapper)
         {
             _usersService = usersService;
-            _strongPassword = strongPassword;
-            _configuration = configuration;
             _mapper = mapper;
         }
 
@@ -41,7 +37,7 @@ namespace WebAPI.Controllers
         public async Task<ActionResult<UserResponseDTO?>> Post([FromBody] UserRequestDTO userDTO)
         {
             User user = _mapper.Map<User>(userDTO);
-            User newuser = await _usersService.PostAsync(user);
+            User? newuser = await _usersService.PostAsync(user);
             if (newuser == null)
                 return BadRequest("Password is not strong enough");
             UserResponseDTO newuserDTO = _mapper.Map<UserResponseDTO>(newuser);
@@ -61,17 +57,14 @@ namespace WebAPI.Controllers
 
 
         // PUT api/<UsersController>/5
-        [HttpPut("{id}")]
-        public async Task<ActionResult<User?>> Put(int id, [FromBody] UserRequestDTO userDTO)
+        [HttpPut("{id:int}")]
+        public async Task<ActionResult<UserResponseDTO>> Put(int id, [FromBody] UserRequestDTO userDTO)
         {
-            User? user = _mapper.Map<User>(userDTO);
-            int score = int.Parse(_configuration["StrongPasswordScore:User"]);
-            if (_strongPassword.GetStrongPassword(user.Password) < score)
-            {
+            User user = _mapper.Map<User>(userDTO);
+            User? updatedUser = await _usersService.PutAsync(id, user);
+            if (updatedUser == null)
                 return BadRequest("Password is not strong enough");
-            }
-            await _usersService.PutAsync(id, user);
-            return Ok();
+            return Ok(_mapper.Map<UserResponseDTO>(updatedUser));
         }
     }
 }

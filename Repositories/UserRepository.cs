@@ -32,6 +32,7 @@ namespace Repositories
 
         public async Task PutAsync(int id, User user)
         {
+            user.Id = id;
             _dbContext.Users.Update(user);
             await _dbContext.SaveChangesAsync();
         }

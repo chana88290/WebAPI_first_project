@@ -11,11 +11,13 @@ namespace Service
     {
         private readonly ILogger<UsersService> _logger;
         private readonly IUserRepository _userRepository;
-        private IConfiguration _configuration;
+        private readonly IStrongPassword _strongPassword;
+        private readonly IConfiguration _configuration;
 
-        public UsersService(IUserRepository repository, IConfiguration configuration, ILogger<UsersService> logger)
+        public UsersService(IUserRepository repository, IStrongPassword strongPassword, IConfiguration configuration, ILogger<UsersService> logger)
         {
             _userRepository = repository;
+            _strongPassword = strongPassword;
             _configuration = configuration;
             _logger = logger;
         }
@@ -25,13 +27,13 @@ namespace Service
             return await _userRepository.GetByIdAsync(id);
         }
 
-        public async Task<User> PostAsync(User user)
+        public async Task<User?> PostAsync(User user)
         {
-            int score = int.Parse(_configuration["StrongPasswordScore:User"]);
-            if (Core.EvaluatePassword(user.Password).Score < score)
+            if (!IsStrongPassword(user.Password))
                 return null;
-            _logger.LogInformation($"New user registered. UserId: {user.Id}");
-            return await _userRepository.PostAsync(user);
+            User newUser = await _userRepository.PostAsync(user);
+            _logger.LogInformation("New user registered. UserId: {UserId}", newUser.Id);
+            return newUser;
         }
 
         public async Task<User?> PostLoginAsync(Userlog user)
@@ -40,10 +42,19 @@ namespace Service
             return await _userRepository.PostLoginAsync(user);
         }
 
-        public async Task PutAsync(int id, User user)
+        public async Task<User?> PutAsync(int id, User user)
         {
-            _logger.LogInformation($"User updated items. UserId: {user.Id}");
+            if (!IsStrongPassword(user.Password))
+                return null;
             await _userRepository.PutAsync(id, user);
+            _logger.LogInformation("User {UserId} updated", id);
+            return user;
+        }
+
+        private bool IsStrongPassword(string password)
+        {
+            int minScore = int.Parse(_configuration["StrongPasswordScore:User"]!);
+            return _strongPassword.GetStrongPassword(password) >= minScore;
         }
     }
 }
