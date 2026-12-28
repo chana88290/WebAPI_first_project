@@ -480,3 +480,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# protect-tests hook: local list of new tests that are not locked yet
+.claude/hooks/protect-tests/in-progress.txt

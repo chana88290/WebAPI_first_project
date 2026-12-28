@@ -2,44 +2,127 @@
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
     "allow": [
-      "Bash(dotnet build:*)",
-      "Bash(dotnet run:*)",
-      "Bash(dotnet test:*)",
-      "PowerShell(dotnet build:*)",
-      "PowerShell(dotnet run:*)",
-      "PowerShell(dotnet test:*)",
-      "Bash(git status:*)",
-      "Bash(git diff:*)",
-      "Bash(git log:*)",
-      "PowerShell(git status:*)",
-      "PowerShell(git diff:*)",
-      "PowerShell(git log:*)",
-      "mcp__dab__read_records",
+      "Bash(dotnet build *)",
+      "Bash(dotnet restore *)",
+      "Bash(dotnet list *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
       "mcp__dab__describe_entities",
+      "mcp__dab__read_records",
       "mcp__dab__aggregate_records"
     ],
     "ask": [
-      "Bash(git push:*)",
-      "PowerShell(git push:*)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git rm *)",
+      "Bash(git checkout *)",
+      "Bash(git restore *)",
+      "Bash(git branch -D *)",
+      "Bash(git reset *)",
+      "Bash(dotnet test *)",
+      "Bash(dotnet add *)",
+      "Bash(powershell *)",
+      "Bash(pwsh *)",
+      "Bash(python *)",
+      "Bash(node *)",
+      "Bash(wget *)",
+      "Bash(dotnet remove *)",
+      "Bash(dotnet run *)",
+      "Bash(dotnet ef dbcontext scaffold *)",
+      "Bash(dotnet tool install *)",
+      "Bash(dotnet tool uninstall *)",
+      "Bash(curl *)",
+      "Bash(Invoke-WebRequest *)",
+      "Bash(Invoke-RestMethod *)",
+      "Edit(**/*.csproj)",
+      "Edit(**/*.sln)",
+      "Edit(**/NespressoContext.cs)",
+      "Edit(**/nlog.config)"
+    ],
+    "deny": [
+      "Read(**/appsettings*)",
+      "Edit(**/appsettings*.json)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Edit(**/dab-config*.json)",
+      "Edit(**/.mcp.json)",
+      "Edit(**/.claude/settings*.json)",
+      "Edit(**/.vs/**)",
+      "Bash(dotnet ef database drop *)",
+      "Bash(dotnet ef database update *)",
+      "Bash(dotnet ef migrations remove *)",
+      "Bash(dotnet ef migrations add *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)",
+      "Bash(sqlcmd *)",
+      "Bash(Invoke-Sqlcmd *)",
+      "Bash(cat *appsettings*)",
+      "Bash(type *appsettings*)",
+      "Bash(Get-Content *appsettings*)",
+      "Bash(dab add *)", "Bash(dab update *)", "Bash(dab configure *)", "Bash(dab init *)",
+      "Bash(claude mcp *)",
       "mcp__dab__create_record",
       "mcp__dab__update_record",
       "mcp__dab__delete_record",
-      "mcp__dab__execute_entity",
-      "Edit(WebAPI/Program.cs)",
-      "Edit(WebAPI/AutoMapping.cs)",
-      "Edit(Repositories/StoreDBContext.cs)",
-      "Write(WebAPI/Program.cs)",
-      "Write(WebAPI/AutoMapping.cs)",
-      "Write(Repositories/StoreDBContext.cs)"
+      "mcp__dab__execute_entity"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-tests/guard.ps1"],
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-tests/guard-shell.ps1"],
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
     ],
-    "deny": [
-      "Read(**/appsettings*.json)",
-      "Read(**/.env)",
-      "Read(**/.env.*)",
-      "Bash(rm:*)",
-      "PowerShell(Remove-Item:*)",
-      "PowerShell(rm:*)",
-      "PowerShell(del:*)"
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-tests/lock.ps1"],
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-tests/report-tests.ps1"],
+            "timeout": 30
+          }
+        ]
+      }
     ]
   }
 }

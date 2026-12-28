@@ -72,7 +72,8 @@ Integration tests need the SQL Server named in `TestProject/appsettings.test.jso
 
 - Test names: `Method_Scenario_Expected`, with `// Arrange`, `// Act`, `// Assert` comments.
 - Every method gets at least one happy and one unhappy test; use `[Theory]` + `[InlineData]` for the same test with different data.
-- When production code changes, update the affected tests and run `dotnet test WebAPI.slnx`.
+- Tests that already pass are locked by the protect-tests hook (`.claude/hooks/protect-tests/`). Never edit, skip, move, delete or recreate them, not even through shell commands. When production code changes, run `dotnet test WebAPI.slnx`; if a locked test fails, fix the production code, or tell the user which test fails and why.
+- A new test may be created and fixed until it passes. Then it is locked.
 
 ## REST API conventions
 
